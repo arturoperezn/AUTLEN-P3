@@ -1,0 +1,27 @@
+1. Bibliografía
+La bibliografía de la asignatura está disponible online en los enlaces siguientes. Su utilización es muy recomendable.
+
+
+John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman-Introduction to Automata Theory, Languages, and Computations-Prentice Hall (2006) Archivo
+
+Dragon Book - Compilers: Principles Techniques and Tools (2nd Edition) Archivo
+Página del libro (incluye presentaciones y algunos ejercicios resueltos)
+
+
+Michael Sipser - Introduction to the Theory of Computation Archivo
+Página del curso asociado  La primera parte del curso está muy relacionada con este curso. Incluye presentaciones y ejercicios.
+Transparencias y videos
+2. Herramientas
+
+JFLAP: herramienta gráfica multiplataforma para ER, AF, GIC... (tutorial)
+Parsing EMU (parsing simulator): Otra herramienta similar para análisis sintáctico ( descarga para Windows)
+Herramienta de edición de gramáticas independientes del contexto (Stanford) con Earley parser
+3. Herramientas adicionales de análisis sintáctico
+
+OpenFLAP. Versión online de JFLAP (ver en particular el Grammar Editor). Acepta ficheros de extensión jff como los usados por JFLAP. https://opendsa.cs.vt.edu/ODSA/AV/OpenFLAP/OpenFLAP.html
+Herramientas para generar tablas LL1 y autómatas y tablas LR0 y análisis de cadenas:
+https://www.cs.princeton.edu/courses/archive/spring22/cos320/LL1/index.html
+https://www.cs.princeton.edu/courses/archive/spring22/cos320/LR0/index.html
+Más "machines", todas muy visuales y completas, con generadores para LL1, SLR, LR1 y LALR1: 
+https://jsmachines.sourceforge.net/machines/ll1.html https://jsmachines.sourceforge.net/machines/slr.html https://jsmachines.sourceforge.net/machines/lr1.html https://jsmachines.sourceforge.net/machines/lalr1.html
+
