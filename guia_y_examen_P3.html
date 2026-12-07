@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía P3 y Simulacro de Examen — AUTLEN</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #21262d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --primary: #58a6ff;
+      --primary-soft: rgba(56, 139, 253, 0.15);
+      --success: #3fb950;
+      --success-soft: rgba(46, 160, 67, 0.15);
+      --danger: #f85149;
+      --danger-soft: rgba(248, 81, 73, 0.15);
+      --warn: #d29922;
+      --warn-soft: rgba(210, 153, 34, 0.15);
+      --code-bg: #21262d;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d1f3c, #163b75);
+      color: #f0f6fc;
+      padding: 1.8rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    header .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.75rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    nav.tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav.tabs .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0d1117;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      color: var(--primary);
+    }
+    .card h3 {
+      margin-top: 1.15rem;
+      margin-bottom: 0.45rem;
+      font-size: 1.08rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: #79c0ff;
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #0b0f14;
+      color: #e6edf3;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      margin: 0.9rem 0;
+    }
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Exam styles (Moodle-inspired) */
+    .question-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .q-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0;
+    }
+    .options li {
+      margin-bottom: 0.45rem;
+    }
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .options label:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+    .options input[type="radio"] {
+      margin-top: 0.28rem;
+    }
+
+    .btn {
+      border: none;
+      background: var(--primary);
+      color: #0d1117;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .feedback {
+      margin-top: 0.8rem;
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      display: none;
+      font-size: 0.93rem;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--success-soft);
+      border: 1px solid rgba(63, 185, 80, 0.45);
+      color: #7ee787;
+    }
+    .feedback.bad {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 81, 73, 0.45);
+      color: #ffa198;
+    }
+    .feedback.info {
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 0.75rem;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+      margin: 0.6rem 0;
+    }
+
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Práctica 3 (AUTLEN): Guía Completa de Clases y Simulacro de Examen</h1>
+      <p>Análisis Sintáctico Descendente LL(1), Análisis Ascendente LALR(1) con PLY y Metodología del Examen de Control (basada en P2).</p>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="wrap">
+      <button class="tab-btn active" onclick="showTab('tab-clases', this)">1. Explicación y Clases de la P3</button>
+      <button class="tab-btn" onclick="showTab('tab-test', this)">2. Examen: Preguntas Tipo Test</button>
+      <button class="tab-btn" onclick="showTab('tab-abiertas', this)">3. Examen: Preguntas No Tipo Test</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 1: EXPLICACIÓN Y CLASES DE LA P3                  -->
+    <!-- ========================================================= -->
+    <section id="tab-clases" class="section active">
+      <div class="card">
+        <h2>¿De qué va la Práctica 3? (Visión General)</h2>
+        <p>
+          En la P1 viste expresiones regulares y en la P2 autómatas finitos (AFD/AFnD, Thompson, minimización).
+          La <strong>Práctica 3</strong> sube un nivel en la jerarquía de Chomsky: trata sobre <strong>Análisis Sintáctico y Semántico</strong> para Gramáticas Independientes del Contexto (GIC). Se divide en dos grandes bloques:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Bloque</th>
+              <th>Ejercicios</th>
+              <th>Fichero principal</th>
+              <th>Qué se hace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Parser Descendente LL(1)</strong><br><span class="badge badge-blue">6 puntos</span></td>
+              <td>E1, E2, E3, E4</td>
+              <td><code>src/grammar.py</code></td>
+              <td>Implementar desde cero el cálculo de <code>FIRST</code>, <code>FOLLOW</code>, la construcción de la tabla <code>LL1Table</code> y el algoritmo de análisis con pila que devuelve un <code>ParseTree</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Parser Ascendente LALR(1) con PLY</strong><br><span class="badge badge-green">4 puntos</span></td>
+              <td>E5, E6.1, E6.2, E6.3</td>
+              <td><code>src/g1_parser.py</code><br><code>src/json_parser.py</code><br><code>Memoria.pdf</code></td>
+              <td>Usar la librería <code>ply</code> (Python Lex-Yacc) para escribir acciones semánticas con <strong>atributos sintetizados</strong>: un lenguaje con contadores (E5), un parser de JSON simplificado (E6.1-E6.2) y un estudio teórico de conflictos LR(1) en números romanos (E6.3).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>Metodología del examen (observada en P2):</strong>
+          El control suele durar unos <strong>25 minutos</strong> y consta de <strong>5 preguntas</strong> (1 punto cada una):
+          <ul>
+            <li><strong>Preguntas 1–3 (Tipo test):</strong> (1) Condición/comportamiento exacto de un método de la práctica, (2) Funcionamiento de un algoritmo o regla, (3) Diagnóstico de qué falla cuando ciertos tests dan error.</li>
+            <li><strong>Preguntas 4–5 (Desarrollo / No tipo test):</strong> (4) <em>"Describe el algoritmo implementado en &lt;método&gt;"</em>, (5) <em>"¿Qué errores podrían producirse si se implementara incorrectamente X en estos 2 casos? Da un ejemplo concreto, explica sus consecuencias en los tests y cómo solucionarlo."</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1: src/grammar.py -->
+      <div class="card">
+        <h2>Bloque 1: Clases en <code>src/grammar.py</code> (Ejercicios 1–4)</h2>
+
+        <h3>Convenciones fundamentales</h3>
+        <ul>
+          <li>Cada símbolo terminal o no terminal es una cadena de <strong>un solo carácter</strong> (ej. <code>'E'</code>, <code>'a'</code>, <code>'+'</code>).</li>
+          <li>Las partes derechas de las producciones son cadenas de símbolos (ej. <code>"aS"</code>, <code>"TX"</code>).</li>
+          <li>La <strong>producción vacía (λ / ε)</strong> se representa con la cadena vacía <code>""</code>.</li>
+          <li>El símbolo <code>"$"</code> está <strong>reservado para el fin de entrada</strong> y nunca forma parte de las producciones de la gramática.</li>
+        </ul>
+
+        <h3>Excepciones definidas en <code>src/grammar.py</code></h3>
+        <ul>
+          <li><code>RepeatedCellError(Exception)</code>: se lanza en <code>LL1Table.add_cell</code> si intentas rellenar una casilla que ya tenía una producción (es decir, hay un conflicto LL(1)).</li>
+          <li><code>SyntaxError(Exception)</code>: excepción propia definida dentro de <code>src/grammar.py</code> para errores de análisis sintáctico en <code>LL1Table.analyze</code>. <em>(Ojo: en el E6 de PLY se usa la excepción incorporada de Python <code>SyntaxError</code>, no esta).</em></li>
+        </ul>
+
+        <h3>Clase <code>ParseTree</code></h3>
+        <p>Representa un nodo del árbol de derivación:</p>
+        <ul>
+          <li><code>self.root: str</code> — El símbolo del nodo (no terminal, terminal, o <code>""</code> si es una hoja λ).</li>
+          <li><code>self.children: List[ParseTree]</code> — Lista ordenada de hijos de izquierda a derecha según la parte derecha de la producción aplicada.</li>
+          <li><code>add_children(children)</code> y <code>__eq__</code> ya vienen implementados.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>Detalle clave de exámenes y tests:</strong> Una producción vacía <code>S -&gt; λ</code> genera un único hijo <code>ParseTree("")</code>. El marcador de fin de cadena <code>"$"</code> <strong>nunca</strong> se añade como nodo del <code>ParseTree</code>. Ejemplo para <code>S -&gt; aS | λ</code> con entrada <code>"a$"</code>:
+          <br><code>ParseTree("S", [ParseTree("a"), ParseTree("S", [ParseTree("")])])</code>
+        </div>
+
+        <h3>Clase <code>Grammar</code></h3>
+        <p><strong>Atributos:</strong> <code>terminals</code> (conjunto de terminales), <code>non_terminals</code> (conjunto de no terminales), <code>productions</code> (diccionario <code>{nt: [rhs1, rhs2, ...]}</code>), <code>axiom</code> (símbolo inicial).</p>
+        <p>El constructor <code>__init__</code> ya valida que <code>terminals &amp; non_terminals</code> sea vacío, que <code>axiom in non_terminals</code>, que las claves de <code>productions</code> coincidan con <code>non_terminals</code> y que cada símbolo de las partes derechas sea válido.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Método (Ejercicio)</th>
+              <th>Qué hace y contrato exacto</th>
+              <th>Errores / Casos límite típicos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>compute_first(self, sentence: str) -&gt; AbstractSet[str]</code><br><span class="badge badge-blue">E2 · 1 pt</span></td>
+              <td>Calcula <code>FIRST(sentence)</code> para cualquier cadena de terminales y no terminales. Devuelve un conjunto de terminales y posiblemente <code>""</code> si toda la cadena es anulable. En particular, <code>compute_first("") == {""}</code>.</td>
+              <td>
+                Debe lanzar <code>ValueError</code> si <strong>cualquier</strong> carácter de <code>sentence</code> no es terminal ni no terminal (incluso si aparece después de un prefijo no anulable, ej. <code>"a?"</code> o <code>"$"</code>).<br>
+                Debe funcionar aunque la gramática tenga <strong>recursión o ciclos</strong> (<code>A -&gt; B, B -&gt; A</code>) usando iteración hasta punto fijo (convergencia).
+              </td>
+            </tr>
+            <tr>
+              <td><code>compute_follow(self, symbol: str) -&gt; AbstractSet[str]</code><br><span class="badge badge-blue">E3 · 1.5 pts</span></td>
+              <td>Calcula <code>FOLLOW(symbol)</code> para un no terminal. Incluye <code>"$"</code> si <code>symbol == self.axiom</code> (o si hereda <code>FOLLOW</code> de otro que lo tenga). <strong>Nunca contiene <code>""</code></strong>.</td>
+              <td>
+                Lanza <code>ValueError</code> si <code>symbol not in self.non_terminals</code> (ej. si pasas un terminal, <code>""</code> o <code>"SS"</code>).<br>
+                En una regla <code>B -&gt; α A β</code>, hay que revisar <strong>todas las apariciones</strong> de <code>A</code> en la parte derecha (ej. <code>S -&gt; AaA</code>) y comprobar si el sufijo <code>β</code> es anulable (<code>"" ∈ FIRST(β)</code>) para heredar <code>FOLLOW(B)</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>get_ll1_table(self) -&gt; Optional[LL1Table]</code><br><span class="badge badge-blue">E4 · 1.5 pts</span></td>
+              <td>Construye la tabla LL(1) con filas = <code>non_terminals</code> y columnas = <code>terminals | {"$"}</code>. Para cada producción <code>A -&gt; α</code>: añade <code>α</code> en <code>(A, t)</code> para cada <code>t ∈ FIRST(α) \ {""}</code>. Si <code>"" ∈ FIRST(α)</code>, añade <code>α</code> en <code>(A, b)</code> para cada <code>b ∈ FOLLOW(A)</code>.</td>
+              <td>
+                Si se intenta escribir dos producciones distintas en la misma casilla (<code>RepeatedCellError</code>), la gramática <strong>no es LL(1)</strong> y el método debe devolver <code>None</code>.<br>
+                Conflictos posibles: <strong>FIRST/FIRST</strong> y <strong>FIRST/FOLLOW</strong> (cuando una producción es anulable).
+              </td>
+            </tr>
+            <tr>
+              <td><code>is_ll1(self) -&gt; bool</code></td>
+              <td>Ya implementado: devuelve <code>self.get_ll1_table() is not None</code>.</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Clase <code>LL1Table</code></h3>
+        <p><strong>Atributos:</strong> <code>non_terminals</code>, <code>terminals</code> (en la tabla LL(1) ya incluye <code>"$"</code>), <code>cells</code> (diccionario <code>cells[nt][t]</code> inicializado a <code>None</code>; una producción vacía se guarda como <code>""</code>).</p>
+        <ul>
+          <li><code>add_cell(non_terminal, terminal, cell_body)</code>: ya implementado. Lanza <code>ValueError</code> si los símbolos no son válidos y <code>RepeatedCellError</code> si la casilla ya no es <code>None</code>.</li>
+          <li><code>analyze(self, input_string: str, start: str) -&gt; ParseTree</code> <span class="badge badge-blue">E1 · 2 pts</span>:
+            <ul>
+              <li>Si <code>start not in self.non_terminals</code> → lanza <code>ValueError</code>.</li>
+              <li>Valida el formato de <code>input_string</code>: debe tener <strong>exactamente un <code>"$"</code> al final</strong> y ningún <code>"$"</code> antes, ni símbolos fuera de <code>self.terminals</code>. Entradas como <code>""</code>, <code>"a"</code>, <code>"$$"</code>, <code>"a$a"</code> o <code>"?$"</code> deben lanzar <code>SyntaxError</code>. La palabra vacía se pasa como <code>"$"</code>.</li>
+              <li>Usa una <strong>pila</strong> inicializada con <code>["$", start]</code> (o pares símbolo-nodo para ir construyendo el <code>ParseTree</code>) y un puntero al carácter actual de <code>input_string</code>:
+                <ol>
+                  <li>Si en la cima hay un <strong>terminal</strong> (o <code>"$"</code>): debe coincidir con el carácter actual de la entrada; si coincide, se desapila y avanza el puntero; si no, lanza <code>SyntaxError</code>.</li>
+                  <li>Si en la cima hay un <strong>no terminal</strong> <code>X</code> y el carácter actual es <code>a</code>: consulta <code>self.cells[X][a]</code>. Si es <code>None</code>, lanza <code>SyntaxError</code>. Si contiene una producción <code>α</code>: si <code>α == ""</code>, añade <code>ParseTree("")</code> como hijo del nodo <code>X</code>; si no, crea los nodos hijos para cada símbolo de <code>α</code> en orden y los apila <strong>en orden inverso</strong> para procesarlos de izquierda a derecha.</li>
+                  <li>Al terminar (pila vacía y puntero al final), devuelve el <code>ParseTree</code> raíz correspondiente a <code>start</code>.</li>
+                </ol>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- BLOQUE 2: PLY LALR -->
+      <div class="card">
+        <h2>Bloque 2: Parsers LALR(1) con PLY (Ejercicios 5 y 6)</h2>
+        <p>
+          En lugar de construir el parser a mano, se usa <code>ply.yacc</code> (configurado en <code>src/parser_support.py</code> con <code>method='LALR'</code>).
+          En PLY, cada función <code>p_nombre(p)</code> tiene un docstring con la regla gramatical <code>Cabeza : S1 S2 ...</code> y código Python que calcula el <strong>atributo sintetizado</strong> en <code>p[0]</code> a partir de <code>p[1], p[2], ...</code>.
+        </p>
+
+        <div class="grid-2">
+          <div style="border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <h3 style="margin-top:0;">Ejercicio 5: <code>src/g1_parser.py</code> <span class="badge badge-green">1 pt</span></h3>
+            <p>Reconoce <i>L</i> = {<i>a<sup>n</sup> b<sup>n</sup> c<sup>k</sup></i> | <i>n</i> ≥ 0, <i>k</i> ≥ <i>n</i> + 1}.</p>
+<pre><code>Language : A B C
+A        : a A | empty
+B        : b B | empty
+C        : c C | empty</code></pre>
+            <ul>
+              <li><code>p_a</code>, <code>p_b</code>, <code>p_c</code> cuentan cuántas letras hay: <code>p[0] = 1 + p[2] if len(p) == 3 else 0</code> (con <code>p_empty</code> devolviendo <code>0</code>).</li>
+              <li><code>p_language</code> comprueba la condición semántica con los contadores: <code>p[0] = (p[1] == p[2]) and (p[3] &gt;= p[1] + 1)</code>.</li>
+              <li><code>Parser(..., invalid_is_false=True)</code> captura <code>SyntaxError</code> (errores léxicos/sintácticos) y devuelve <code>False</code>.</li>
+            </ul>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+            <h3 style="margin-top:0;">Ejercicio 6.1 y 6.2: <code>src/json_parser.py</code> <span class="badge badge-green">2 pts</span></h3>
+            <p>Construye el valor Python equivalente para un subconjunto de JSON:</p>
+            <ul>
+              <li><code>NUMBER</code> (ya convertido a <code>int</code> o <code>float</code> por el lexer) → <code>p[0] = p[1]</code>.</li>
+              <li><code>TRUE / FALSE / NULL</code> → <code>True / False / None</code> (ojo: <code>p[1]</code> es el texto <code>'true'</code>/<code>'false'</code>).</li>
+              <li><code>array</code> → <code>[]</code> o <code>p[2]</code> (lista construida en <code>elements</code>).</li>
+              <li><code>pair</code> → <code>(p[1], p[3])</code>.</li>
+              <li><code>members</code> / <code>object</code> → construyen un <code>dict</code> comprobando <strong>claves duplicadas dentro del mismo objeto</strong>: si la clave ya existe, lanzar <code>ValueError</code>.</li>
+              <li>Errores léxicos/sintácticos (ej. <code>{"a":1,}</code>, <code>{} []</code>, <code>01</code>, entrada vacía) lanzan el <code>SyntaxError</code> incorporado de Python.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Ejercicio 6.3: Teoría — Recursión izquierda vs derecha y conflictos LR(1) <span class="badge badge-warn">1 pt</span></h3>
+        <p>Se comparan dos gramáticas para unidades de números romanos (aumentadas con <code>S' -&gt; Units</code>):</p>
+<pre><code>G1 (recursión izquierda)              G2 (recursión derecha)
+Units -&gt; LowUnits | I V | V LowUnits | I X
+LowUnits -&gt; LowUnits I | λ            LowUnits -&gt; I LowUnits | λ</code></pre>
+        <ul>
+          <li>En <strong>G1</strong>, en el estado inicial <i>I</i><sub>0</sub>, el ítem <code>[LowUnits -&gt; ·, $]</code> (reducción por λ con anticipación <code>$</code>, o si hay conflicto con <code>I</code>) compite al ver <code>I</code> con los desplazamientos <code>[Units -&gt; · I V, $]</code>, <code>[Units -&gt; · I X, $]</code> y <code>[LowUnits -&gt; · LowUnits I, I/$]</code>.</li>
+          <li>Si hay un conflicto <strong>Shift/Reduce</strong> y se resuelve a favor de desplazar, al leer <code>I</code> se desplaza pensando en <code>I V</code> o <code>I X</code>; si la entrada era simplemente <code>"I"</code> (que debería derivarse vía <code>Units -&gt; LowUnits -&gt; LowUnits I -&gt; I</code> reduciendo primero <code>LowUnits -&gt; λ</code> antes de leer <code>I</code>), el parser queda atrapado en la rama de <code>I V / I X</code> y rechaza <code>"I"</code>.</li>
+          <li><strong>Conclusión clave:</strong> encontrar un conflicto en un fragmento del autómata basta para demostrar que la gramática <strong>no es LR(1)</strong> (ni LALR(1)), pero <strong>no encontrar conflictos</strong> en el estado inicial y sus sucesores inmediatos <strong>no garantiza</strong> que la gramática sea LR(1) (podría haber conflictos en estados más profundos). Además, la recursión izquierda en general es perfectamente válida en LR; aquí el problema es la combinación con λ y el prefijo común <code>I</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 2: PREGUNTAS TIPO TEST                            -->
+    <!-- ========================================================= -->
+    <section id="tab-test" class="section">
+      <div class="score-bar">
+        <div>
+          <strong>Simulacro Tipo Test (Metodología P2 aplicada a P3)</strong><br>
+          <span style="font-size:0.88rem; color:var(--muted);">Las preguntas 1–3 siguen exactamente la estructura del examen de P2 (condición de método, algoritmo/regla, diagnóstico de fallo). Las 4–8 son banco extra para cubrir toda la P3.</span>
+        </div>
+        <div>
+          <span id="score-display" class="badge badge-blue" style="font-size:0.95rem; padding:0.35rem 0.8rem;">Aciertos: 0 / 8</span>
+        </div>
+      </div>
+
+      <div id="mcq-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 3: PREGUNTAS NO TIPO TEST (DESARROLLO)            -->
+    <!-- ========================================================= -->
+    <section id="tab-abiertas" class="section">
+      <div class="card">
+        <h2>Preguntas No Tipo Test (Metodología P2: Preguntas 4 y 5)</h2>
+        <p>
+          En el examen de P2, las preguntas abiertas eran:
+          <strong>(Pregunta 4)</strong> describir el algoritmo de un método clave, y
+          <strong>(Pregunta 5)</strong> analizar 2 posibles errores de implementación dando un ejemplo concreto de cada uno, sus consecuencias al ejecutar los tests y cómo solucionarlos.
+          Aquí tienes 4 ejercicios con ese mismo formato aplicados a la P3. Escribe tu respuesta y pulsa <em>"Ver solución modelo"</em> para autoevaluarte.
+        </p>
+      </div>
+
+      <!-- Abierta 1 (Estilo P4) -->
+      <div class="question-box">
+        <div class="q-header">
+          <span class="q-title">Pregunta A1 (Estilo P2-Q4 · Algoritmo)</span>
+          <span class="q-meta">1,00 punto · LL(1)</span>
+        </div>
+        <p><strong>Enunciado:</strong> Describe el algoritmo implementado en <code>LL1Table.analyze(input_string, start)</code>, indicando cómo gestiona la pila, cómo construye el <code>ParseTree</code> (incluyendo producciones vacías) y qué validaciones realiza sobre la entrada y el símbolo inicial.</p>
+        <textarea placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn btn-secondary" onclick="toggleSolution('sol-a1')">Ver solución modelo</button>
+        <div id="sol-a1" class="feedback info">
+          <strong>Solución modelo:</strong>
+          <p><code>analyze(input_string, start)</code> primero valida que <code>start</code> pertenezca a <code>self.non_terminals</code> (si no, lanza <code>ValueError</code>) y que <code>input_string</code> contenga exactamente un marcador <code>"$"</code> al final y ningún símbolo desconocido fuera de <code>self.terminals</code> (si no, lanza <code>SyntaxError</code>).</p>
+          <p>Después utiliza una pila inicializada con el marcador <code>"$"</code> en el fondo y el símbolo inicial <code>start</code> en la cima, asociando cada símbolo de la gramática a un nodo <code>ParseTree</code> (empezando por la raíz <code>ParseTree(start)</code>). En cada paso:</p>
+          <ul>
+            <li>Si la cima es un terminal (o <code>"$"</code>), comprueba si coincide con el carácter actual de la entrada; si coincide, desapila y avanza el puntero de entrada; si no, lanza <code>SyntaxError</code>.</li>
+            <li>Si la cima es un no terminal <code>X</code> y el carácter actual es <code>a</code>, consulta <code>self.cells[X][a]</code>. Si es <code>None</code>, lanza <code>SyntaxError</code>. Si hay producción <code>α</code>: si <code>α == ""</code>, añade <code>ParseTree("")</code> como único hijo del nodo de <code>X</code>; en caso contrario, crea los nodos hijos para cada símbolo de <code>α</code> en orden, los añade al nodo de <code>X</code> y los apila en orden inverso para procesarlos de izquierda a derecha.</li>
+          </ul>
+          <p>Cuando se consume el <code>"$"</code> de la pila y de la entrada simultáneamente, devuelve el <code>ParseTree</code> raíz (sin incluir <code>"$"</code> en el árbol).</p>
+        </div>
+      </div>
+
+      <!-- Abierta 2 (Estilo P4) -->
+      <div class="question-box">
+        <div class="q-header">
+          <span class="q-title">Pregunta A2 (Estilo P2-Q4 · Algoritmo)</span>
+          <span class="q-meta">1,00 punto · FIRST / FOLLOW</span>
+        </div>
+        <p><strong>Enunciado:</strong> Describe el algoritmo para calcular los conjuntos <code>FOLLOW</code> de todos los no terminales en <code>Grammar</code> (usado por <code>compute_follow(symbol)</code>), explicando por qué es necesario iterar hasta convergencia.</p>
+        <textarea placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn btn-secondary" onclick="toggleSolution('sol-a2')">Ver solución modelo</button>
+        <div id="sol-a2" class="feedback info">
+          <strong>Solución modelo:</strong>
+          <p>Primero se valida que <code>symbol</code> pertenezca a <code>self.non_terminals</code> (si no, lanza <code>ValueError</code>). Para calcular <code>FOLLOW</code> de todos los no terminales:</p>
+          <ol>
+            <li>Se inicializa <code>FOLLOW[nt] = set()</code> para cada no terminal, y se añade <code>"$"</code> a <code>FOLLOW[self.axiom]</code>.</li>
+            <li>Se recorren todas las producciones <code>B -&gt; rhs</code> y todas las posiciones <code>i</code> donde aparece un no terminal <code>A = rhs[i]</code>. Sea <code>β = rhs[i+1:]</code> el sufijo a la derecha de <code>A</code>:
+              <ul>
+                <li>Se añaden a <code>FOLLOW[A]</code> todos los símbolos de <code>FIRST(β) \ {""}</code>.</li>
+                <li>Si <code>β</code> es vacío o <code>"" ∈ FIRST(β)</code> (es decir, <code>β</code> es anulable), se añaden a <code>FOLLOW[A]</code> todos los elementos de <code>FOLLOW[B]</code>.</li>
+              </ul>
+            </li>
+            <li>El paso 2 se repite en bucle mientras algún conjunto <code>FOLLOW</code> siga creciendo (punto fijo / convergencia), porque la propagación de <code>FOLLOW[B]</code> hacia <code>FOLLOW[A]</code> puede encadenarse a través de múltiples reglas o ciclos (ej. <code>S -&gt; A, A -&gt; B, B -&gt; A</code>).</li>
+          </ol>
+          <p>El conjunto devuelto nunca contiene <code>""</code>.</p>
+        </div>
+      </div>
+
+      <!-- Abierta 3 (Estilo P5 - LL1) -->
+      <div class="question-box">
+        <div class="q-header">
+          <span class="q-title">Pregunta A3 (Estilo P2-Q5 · Errores, Ejemplos y Solución)</span>
+          <span class="q-meta">1,00 punto · LL(1)</span>
+        </div>
+        <p><strong>Enunciado:</strong> ¿Qué errores o comportamientos inesperados podrían producirse si se implementara incorrectamente el cálculo de conjuntos o la tabla LL(1) en los siguientes casos?</p>
+        <ul>
+          <li>En <code>compute_follow</code>, comprobar solo la primera aparición de un no terminal en la parte derecha o no comprobar si el sufijo <code>β</code> es anulable.</li>
+          <li>En <code>get_ll1_table</code>, no añadir la producción vacía (o anulable) usando <code>FOLLOW(A)</code>, o sobrescribir la casilla sin comprobar si ya estaba ocupada.</li>
+        </ul>
+        <p>Da un ejemplo concreto de cada error, explica sus consecuencias al ejecutar los tests y cómo se podrían solucionar.</p>
+        <textarea placeholder="Escribe aquí tu respuesta para ambos casos (ejemplo, consecuencia en tests, solución)..."></textarea>
+        <button class="btn btn-secondary" onclick="toggleSolution('sol-a3')">Ver solución modelo</button>
+        <div id="sol-a3" class="feedback info">
+          <strong>Solución modelo:</strong>
+          <ul>
+            <li><strong>Caso 1 (<code>compute_follow</code>):</strong>
+              <br><em>Ejemplo:</em> En la gramática <code>S -&gt; AaA</code>, <code>A -&gt; b | λ</code>, si solo se mira la primera aparición de <code>A</code>, se obtiene <code>FOLLOW(A) = {'a'}</code> y falta <code>'$'</code> (que viene de la segunda <code>A</code> al final de la regla). O en <code>S -&gt; AB</code>, <code>B -&gt; b | λ</code>, si no se comprueba que <code>B</code> es anulable, falta <code>'$'</code> en <code>FOLLOW(A)</code>.
+              <br><em>Consecuencias en tests:</em> Fallan los tests de <code>test_contracts.py</code> (<code>test_repeated_nonterminal</code> y <code>test_nullable_chain</code>) y, al construir la tabla LL(1), faltarán entradas en la columna <code>'$'</code> provocando falsos <code>SyntaxError</code> en <code>analyze</code>.
+              <br><em>Solución:</em> Recorrer con un índice todas las posiciones de la parte derecha <code>rhs</code> y, para cada no terminal en posición <code>i</code>, calcular <code>FIRST(rhs[i+1:])</code>; si contiene <code>""</code>, propagar <code>FOLLOW</code> de la cabeza.
+            </li>
+            <li><strong>Caso 2 (<code>get_ll1_table</code>):</strong>
+              <br><em>Ejemplo:</em> En <code>S -&gt; Aa</code>, <code>A -&gt; a | λ</code>, la producción <code>A -&gt; a</code> llena <code>(A, 'a')</code> y la anulable <code>A -&gt; λ</code> también intenta llenar <code>(A, 'a')</code> porque <code>'a' ∈ FOLLOW(A)</code>. Si se sobrescribe sin comprobar, no se detecta el conflicto FIRST/FOLLOW.
+              <br><em>Consecuencias en tests:</em> <code>is_ll1()</code> devolvería <code>True</code> y <code>get_ll1_table()</code> no devolvería <code>None</code>, fallando <code>test_first_follow_conflict</code> en <code>test_ll1_table.py</code>, además de producir un parser ambiguo/incorrecto.
+              <br><em>Solución:</em> Usar siempre <code>table.add_cell(nt, t, rhs)</code> y capturar <code>RepeatedCellError</code> para devolver <code>None</code> inmediatamente cuando haya conflicto.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Abierta 4 (Estilo P5 - PLY / JSON) -->
+      <div class="question-box">
+        <div class="q-header">
+          <span class="q-title">Pregunta A4 (Estilo P2-Q5 · Errores, Ejemplos y Solución)</span>
+          <span class="q-meta">1,00 punto · PLY LALR (E5 y E6)</span>
+        </div>
+        <p><strong>Enunciado:</strong> ¿Qué errores o comportamientos inesperados podrían producirse si se implementaran incorrectamente las acciones semánticas en PLY en los siguientes casos?</p>
+        <ul>
+          <li>En <code>json_parser.py</code>, mantener un conjunto global de claves vistas para detectar duplicados en lugar de comprobarlo por cada objeto.</li>
+          <li>En <code>g1_parser.py</code>, no comprobar la relación entre los contadores en <code>p_language</code> o aceptar un prefijo/sufijo sin que PLY haya consumido toda la entrada.</li>
+        </ul>
+        <p>Da un ejemplo concreto de cada error, explica sus consecuencias al ejecutar los tests y cómo se podrían solucionar.</p>
+        <textarea placeholder="Escribe aquí tu respuesta para ambos casos (ejemplo, consecuencia en tests, solución)..."></textarea>
+        <button class="btn btn-secondary" onclick="toggleSolution('sol-a4')">Ver solución modelo</button>
+        <div id="sol-a4" class="feedback info">
+          <strong>Solución modelo:</strong>
+          <ul>
+            <li><strong>Caso 1 (claves duplicadas globales en <code>json_parser.py</code>):</strong>
+              <br><em>Ejemplo:</em> Entrada <code>{"a": {"a": 1}}</code> (válida, porque cada <code>"a"</code> está en un objeto distinto) o dos llamadas seguidas <code>parser.parse('{"a": 1}')</code> y luego <code>parser.parse('{"a": 2}')</code>.
+              <br><em>Consecuencias en tests:</em> Lanzaría erróneamente <code>ValueError</code> en objetos anidados válidos o entre llamadas independientes, fallando <code>test_duplicate_keys</code> y <code>test_calls_after_errors</code> en <code>test_json.py</code>.
+              <br><em>Solución:</em> No usar estado global. Construir un nuevo <code>dict</code> en la regla <code>members</code> (o <code>object</code>) y comprobar <code>if key in d: raise ValueError(...)</code> localmente sobre el diccionario de ese objeto concreto.
+            </li>
+            <li><strong>Caso 2 (contadores en <code>g1_parser.py</code>):</strong>
+              <br><em>Ejemplo:</em> Si <code>p_language</code> solo comprobara <code>p[1] == p[2]</code> y olvidara <code>p[3] &gt;= p[1] + 1</code>, la cadena <code>"aabbcc"</code> (donde <code>n=2, k=2</code>, pero se exige <code>k ≥ 3</code>) devolvería <code>True</code> en lugar de <code>False</code>.
+              <br><em>Consecuencias en tests:</em> Fallaría <code>test_counter_constraints</code> en <code>test_g1.py</code> al aceptar cadenas que no cumplen <code>k ≥ n + 1</code>.
+              <br><em>Solución:</em> Asignar en <code>p_language</code> exactamente <code>p[0] = (p[1] == p[2]) and (p[3] &gt;= p[1] + 1)</code> usando los atributos sintetizados enteros de <code>A</code>, <code>B</code> y <code>C</code>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    const mcqs = [
+      {
+        title: "Pregunta 1 (Simulacro P2-Q1 · Condición de método)",
+        meta: "1,00 punto · LL1Table.analyze()",
+        prompt: "El método <code>LL1Table.analyze(input_string, start)</code> lanza una excepción <code>SyntaxError</code> (y no <code>ValueError</code>) cuando:",
+        options: [
+          "El símbolo inicial <code>start</code> no pertenece al conjunto de no terminales de la tabla.",
+          "La cadena de entrada no termina en exactamente un <code>$</code>, contiene símbolos desconocidos o no coincide con la tabla.",
+          "Se intenta añadir una producción a una casilla que ya estaba ocupada en la tabla.",
+          "La gramática tiene producciones vacías representadas como <code>\"\"</code>."
+        ],
+        correct: 1,
+        explanation: "Según el contrato de <code>LL1Table.analyze</code>, si <code>start</code> no es un no terminal se lanza <code>ValueError</code>. Si el problema está en <code>input_string</code> (falta <code>$</code>, hay varios <code>$</code>, símbolos desconocidos o error sintáctico según la tabla), se lanza <code>SyntaxError</code>."
+      },
+      {
+        title: "Pregunta 2 (Simulacro P2-Q2 · Algoritmo y representación)",
+        meta: "1,00 punto · ParseTree y LL(1)",
+        prompt: "Durante el análisis descendente LL(1) en <code>analyze()</code>, al aplicar una producción vacía (<code>A -&gt; \"\"</code>), ¿cómo debe representarse en el <code>ParseTree</code> devuelto?",
+        options: [
+          "El nodo <code>ParseTree('A')</code> se deja sin hijos (<code>children = []</code>).",
+          "Se añade un nodo hijo <code>ParseTree('$')</code>.",
+          "Se añade un único nodo hijo <code>ParseTree('')</code>.",
+          "No se crea nodo para <code>A</code> en el árbol de derivación."
+        ],
+        correct: 2,
+        explanation: "El enunciado especifica obligatoriamente que una producción vacía genera un único hijo <code>ParseTree(\"\")</code>, y que el marcador <code>\"$\"</code> nunca se incluye en el árbol."
+      },
+      {
+        title: "Pregunta 3 (Simulacro P2-Q3 · Diagnóstico de fallo en tests)",
+        meta: "1,00 punto · compute_first / compute_follow",
+        prompt: "Al ejecutar los tests de la práctica, <code>test_nullable_chain</code> y <code>test_cycle</code> fallan en gramáticas con cadenas de no terminales anulables o ciclos como <code>A -&gt; B</code>, <code>B -&gt; A</code>, <code>B -&gt; b</code>. ¿Qué puede estar fallando?",
+        options: [
+          "Que el método <code>compute_first</code> no itera hasta convergencia (punto fijo) o no propaga los primeros cuando un prefijo es anulable.",
+          "Que la gramática no es LL(1) y por tanto <code>compute_first</code> debería devolver <code>None</code>.",
+          "Que el símbolo <code>$</code> se está incluyendo dentro de <code>compute_first</code>.",
+          "Que <code>ParseTree</code> no soporta ciclos en las producciones."
+        ],
+        correct: 0,
+        explanation: "El enunciado advierte explícitamente que <code>compute_first</code> y <code>compute_follow</code> deben funcionar incluso con recursión y ciclos (sin asumir que la gramática sea LL(1)), por lo que requieren iterar hasta que los conjuntos converjan."
+      },
+      {
+        title: "Pregunta 4 (Banco Extra · Validación de entrada en E2 y E3)",
+        meta: "Extra · compute_first / compute_follow",
+        prompt: "Si se llama a <code>grammar.compute_first('a?')</code> donde <code>'a'</code> es un terminal válido pero <code>'?'</code> no pertenece a la gramática, ¿qué debe ocurrir?",
+        options: [
+          "Debe devolver <code>{'a'}</code> porque <code>'a'</code> no es anulable y el resto de la cadena no influye en FIRST.",
+          "Debe devolver <code>set()</code>.",
+          "Debe lanzar <code>SyntaxError</code>.",
+          "Debe lanzar <code>ValueError</code> tras validar toda la cadena."
+        ],
+        correct: 3,
+        explanation: "El enunciado y <code>test_first_checks_entire_argument</code> exigen lanzar <code>ValueError</code> si cualquier símbolo de <code>sentence</code> no es terminal ni no terminal, incluso si aparece después de un prefijo no anulable."
+      },
+      {
+        title: "Pregunta 5 (Banco Extra · Detección de no LL(1))",
+        meta: "Extra · get_ll1_table()",
+        prompt: "¿Cuándo debe devolver <code>None</code> el método <code>Grammar.get_ll1_table()</code>?",
+        options: [
+          "Siempre que la gramática tenga alguna producción vacía <code>\"\"</code>.",
+          "Cuando dos producciones distintas de un mismo no terminal intentan rellenar la misma casilla <code>(nt, t)</code> de la tabla.",
+          "Cuando alguna casilla de la tabla se queda con valor <code>None</code> (vacía).",
+          "Cuando el axioma tiene <code>'$'</code> en su conjunto <code>FOLLOW</code>."
+        ],
+        correct: 1,
+        explanation: "Una casilla sin producción se queda en <code>None</code> (indica error sintáctico en esa combinación), lo cual es completamente normal. Solo si hay conflicto (dos partes derechas distintas en una misma casilla, lo que lanza <code>RepeatedCellError</code> en <code>add_cell</code>), la gramática no es LL(1) y se devuelve <code>None</code>."
+      },
+      {
+        title: "Pregunta 6 (Banco Extra · PLY y gramática de atributos E5)",
+        meta: "Extra · g1_parser.py",
+        prompt: "En <code>g1_parser.py</code>, para el lenguaje <i>L</i> = {<i>a<sup>n</sup> b<sup>n</sup> c<sup>k</sup></i> | <i>n</i> ≥ 0, <i>k</i> ≥ <i>n</i> + 1}, ¿qué devuelve <code>parser.parse('ab?cc')</code>?",
+        options: [
+          "Lanza <code>SyntaxError</code> sin capturar.",
+          "Lanza <code>ValueError</code>.",
+          "Devuelve <code>False</code>, porque <code>Parser</code> tiene <code>invalid_is_false=True</code>.",
+          "Devuelve <code>True</code> ignorando el carácter <code>'?'</code>."
+        ],
+        correct: 2,
+        explanation: "En <code>g1_parser.py</code>, el lexer lanza <code>SyntaxError</code> ante <code>'?'</code>, y la clase <code>Parser</code> con <code>invalid_is_false=True</code> captura <code>SyntaxError</code> y devuelve <code>False</code>."
+      },
+      {
+        title: "Pregunta 7 (Banco Extra · JSON Parser E6.2)",
+        meta: "Extra · json_parser.py",
+        prompt: "En el parser de JSON simplificado (Ejercicio 6), ¿qué excepción debe lanzarse ante la entrada <code>'{\"a\": 1, \"a\": 2}'</code> frente a <code>'{\"a\": 1,}'</code>?",
+        options: [
+          "<code>ValueError</code> para la primera (clave duplicada) y <code>SyntaxError</code> incorporado de Python para la segunda.",
+          "<code>SyntaxError</code> para ambas.",
+          "<code>RepeatedCellError</code> para la primera y <code>SyntaxError</code> para la segunda.",
+          "La primera devuelve <code>{'a': 2}</code> y la segunda lanza <code>SyntaxError</code>."
+        ],
+        correct: 0,
+        explanation: "La política del Ejercicio 6 prohíbe claves duplicadas dentro de un mismo objeto lanzando <code>ValueError</code> en las acciones semánticas, mientras que una coma colgante <code>{\"a\": 1,}</code> es un error sintáctico que lanza el <code>SyntaxError</code> incorporado de Python."
+      },
+      {
+        title: "Pregunta 8 (Banco Extra · Conflictos LR(1) en E6.3)",
+        meta: "Extra · Teoría E6.3",
+        prompt: "En la Parte 3 del Ejercicio 6 (números romanos con <code>G1</code> y <code>G2</code>), si encontramos un conflicto Shift/Reduce en el estado inicial y sus sucesores inmediatos, ¿qué podemos concluir?",
+        options: [
+          "Que la gramática no es LL(1), pero sí es LR(1).",
+          "Que la gramática no es LR(1) (ni LALR(1)), aunque si no hubiera conflictos en ese fragmento tampoco podríamos garantizar que lo sea sin construir todo el autómata.",
+          "Que toda gramática con recursión izquierda produce conflictos en LR(1).",
+          "Que PLY siempre resuelve el conflicto eligiendo reducir por la producción vacía."
+        ],
+        correct: 1,
+        explanation: "Un solo conflicto en cualquier estado basta para afirmar que la gramática no es LR(1). Sin embargo, la ausencia de conflictos en un fragmento parcial no demuestra que el autómata completo esté libre de conflictos. Además, LR sí soporta recursión izquierda en general."
+      }
+    ];
+
+    const state = new Array(mcqs.length).fill(null);
+
+    function renderMCQs() {
+      const container = document.getElementById('mcq-container');
+      container.innerHTML = mcqs.map((q, idx) => `
+        <div class="question-box" id="qbox-${idx}">
+          <div class="q-header">
+            <span class="q-title">${q.title}</span>
+            <span class="q-meta">${q.meta}</span>
+          </div>
+          <p>${q.prompt}</p>
+          <ul class="options">
+            ${q.options.map((opt, oIdx) => `
+              <li>
+                <label>
+                  <input type="radio" name="q-${idx}" value="${oIdx}" />
+                  <span><strong>${String.fromCharCode(97 + oIdx)}.</strong> ${opt}</span>
+                </label>
+              </li>
+            `).join('')}
+          </ul>
+          <button class="btn" onclick="checkMCQ(${idx})">Comprobar respuesta</button>
+          <div class="feedback" id="fb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkMCQ(idx) {
+      const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
+      const fb = document.getElementById(`fb-${idx}`);
+      if (!selected) {
+        fb.className = 'feedback info';
+        fb.innerHTML = 'Selecciona una opción antes de comprobar.';
+        return;
+      }
+      const val = parseInt(selected.value, 10);
+      const q = mcqs[idx];
+      if (val === q.correct) {
+        state[idx] = true;
+        fb.className = 'feedback ok';
+        fb.innerHTML = `<strong>¡Correcta!</strong> ${q.explanation}`;
+      } else {
+        state[idx] = false;
+        fb.className = 'feedback bad';
+        fb.innerHTML = `<strong>Incorrecta.</strong> La respuesta correcta es la <strong>${String.fromCharCode(97 + q.correct)}</strong>. ${q.explanation}`;
+      }
+      const hits = state.filter(x => x === true).length;
+      document.getElementById('score-display').textContent = `Aciertos: ${hits} / ${mcqs.length}`;
+    }
+
+    renderMCQs();
+  </script>
+</body>
+</html>
