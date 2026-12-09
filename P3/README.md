@@ -11,8 +11,8 @@ python -m pip install -r requirements.txt
 python -m unittest discover -v
 ```
 
-No es necesario crear un entorno nuevo. Los tests fallan con `NotImplementedError`
-hasta completar los ejercicios. Las gramáticas LALR están escritas en los docstrings
+No es necesario crear un entorno nuevo. Los ejercicios ya están completados y los 43 tests (29 suministrados y 14
+adicionales) pasan. Las gramáticas LALR están escritas en los docstrings
 para orientar la implementación de las acciones; se incluye un ejemplo resuelto
 para contar las c y otro para transformar un token STRING en su valor.
 
@@ -37,7 +37,7 @@ las pruebas de tabla suministrada y de casillas permiten comprobar E1/E4 por sep
 
 ## Demostraciones
 
-Desde este directorio, una vez completado el ejercicio correspondiente:
+Desde este directorio:
 
 ```bash
 python demo.py ll1 --grammar examples/grammars/expressions.txt --input 'i+i*i$' '(i$' --trace
@@ -66,3 +66,16 @@ es normal al demostrar ejemplos inválidos. `null` es aceptado y produce `None`.
 Los datos pequeños están documentados en `examples/json/README.md`. Se incluyen
 casos válidos, un duplicado, un error de sintaxis y JSON estándar fuera del subconjunto.
 Véase `DEMO_CLASE.md` para una secuencia de demostración.
+
+## Entrega preparada
+
+Autores: Bea Gallo y Arturo Perez Noves. Grupo 1322, pareja 15.
+
+`../P3_AUTLEN_26_27_G1322_P15.zip` contiene los cuatro ficheros entregables de
+`src/`, todos los tests originales, `test_adicionales.py`, los seis JSON de
+ejemplo necesarios para `test_json_examples.py` y `Memoria.pdf`, bajo un único
+directorio `P3_AUTLEN_26_27_G1322_P15/`.
+
+El ZIP necesita las utilidades, lexers e infraestructura originales para
+ejecutar los tests, tal como exige el enunciado al excluirlos de la entrega.
+Los tests originales conservan sus expectativas.

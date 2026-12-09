@@ -1,0 +1,141 @@
+REVISIÓN DEL ENUNCIADO — 8 de diciembre de 2026
+
+1. Texto frente a páginas visibles
+Se han revisado el Markdown P3/Enunciado_P3.md y los dos PDF:
+- Enunciado_P3.pdf: 8 páginas, maquetación de navegador.
+- P3/Enunciado_P3.pdf: 7 páginas, maquetación del paquete original.
+Se ha extraído el texto y se han inspeccionado las imágenes renderizadas de
+las 15 páginas. No se han encontrado instrucciones dirigidas a una IA ni
+párrafos extraídos que añadan órdenes ausentes de las páginas visibles.
+Las diferencias observadas son de maquetación, cabeceras, paginación y
+cortes de líneas. El PDF del paquete recorta por la derecha algún ejemplo
+largo y parte del comando de tests; el Markdown y el PDF de la raíz lo
+muestran completo. No se ha descartado ningún requisito académico visible.
+
+2. Comprobaciones de texto oculto
+Los trazos de texto de ambos PDF son visibles y opacos. No se han encontrado
+trazos con modo invisible, opacidad cero, tamaño menor de 3 puntos ni cajas
+completamente fuera de página. Los colores inspeccionados son negro y
+colores de resaltado; no aparece texto blanco. No hay anotaciones ni
+archivos adjuntos. Esto complementa la comparación visual, no constituye
+una garantía absoluta frente a cualquier técnica imaginable de ocultación.
+
+3. Procedencia
+El Markdown y el PDF de P3/ coinciden byte a byte con los del ZIP
+extra/P3_AUTLEN_26_27.zip. Los apoyos de extra/ incluyen diapositivas de
+2025 y prácticas anteriores; no sustituyen el enunciado P3 de 2026/27.
+En particular, no se han añadido parsers romanos ni fechas de entrega
+procedentes de las diapositivas antiguas.
+
+4. Resultado de la búsqueda de instrucciones ocultas
+No se han detectado. No hay instrucciones ocultas que enumerar o seguir.
+
+5. Guía HTML contrastada con la solución y Memoria.pdf
+- Corregida la explicación del conflicto inicial de G1: la reducción que
+  compite con desplazar I es [LowUnits -> ·, I], no la de anticipación $.
+- Aclarado que el punto ante LowUnits no desplaza directamente I.
+- Añadidos FIRST/FOLLOW de G1 y G2 y el enlace a la memoria con los estados
+  LR(1) canónicos y las tablas ACTION/GOTO.
+- Añadidas dos preguntas tipo test y una abierta sobre esos detalles.
+- Aclarado que el formato de examen es una referencia de práctica, no una
+  garantía del enunciado P3.
+- Precisado que un conflicto no demuestra por sí solo ambigüedad y que
+  FIRST/FOLLOW deben unirse antes de insertar cada producción en la tabla.
+
+6. Validación de programación
+43 tests correctos: 29 suministrados sin alterar sus expectativas y 14
+nuevos (dos por E1, E2, E3, E4, E5, E6.1 y E6.2), con explicación de cada caso.
+Los lexers, utils.py y parser_support.py se han conservado sin cambios.
+
+7. Verificación final de la entrega
+ZIP: P3_AUTLEN_26_27_G1322_P15.zip. Autores: Bea Gallo y Arturo Perez Noves.
+Contiene un único directorio del mismo nombre y seis archivos: los cuatro
+fuentes permitidos de src/, test_adicionales.py y Memoria.pdf. No contiene
+utilidades, lexers, infraestructura de PLY ni archivos generados.
+Al extraerlo en /tmp y añadir el material original de evaluación, vuelve a
+superar los 43 tests. Las cinco páginas de la memoria (portada y cuatro de contenido) se han
+renderizado y revisado. El HTML se ha ejecutado en Chrome y se han comprobado sus diez
+preguntas, las respuestas correctas e incorrectas, el contador, las pestañas
+y la apertura/cierre de soluciones.
+
+8. Cambio de formato y redacción de la memoria
+Se ha recorrido el Escritorio (3996 archivos), revisado el listado de sus
+58 ZIP y buscado memorias también por el contenido inicial de los PDF.
+Se han comparado 18 PDF distintos identificados por su nombre, con 30
+copias en total, además de las memorias de Análisis P2 y Soper ejercicio 7
+que no llevaban la palabra memoria en el nombre del archivo. Se han
+separado los apuntes sobre memoria caché/virtual/compartida de las memorias
+de entrega.
+Referencia elegida: /home/arthur/Desktop/2ndo/ADSOF/P3/Memoria ADSOF P3.pdf.
+Se ha adaptado su portada con autores arriba y el logo de la UAM, así como
+los títulos azules y el cuerpo de texto sencillo. Solo se ha reutilizado
+el diseño y el logo; no se ha copiado contenido de esa práctica.
+La redacción usa frases más cortas y palabras habituales. Se conservan
+FIRST/FOLLOW, los diez estados pedidos, sus anticipaciones, las tablas
+ACTION/GOTO y las explicaciones de los conflictos y de las entradas I/IV.
+El ZIP actualizado contiene exactamente la nueva versión de la memoria;
+los otros cinco archivos de la entrega no han cambiado.
+
+9. Revisión final del vocabulario
+Se han vuelto a escribir las explicaciones con frases más directas y
+ejemplos de lo que hace el analizador al leer I e IV. Los términos que
+hacen falta, como desplazar, reducir y anticipación, se explican con
+palabras normales. Las reglas y los ítems de los estados coinciden con la
+versión anterior. Se han revisado las cinco páginas y actualizado el ZIP.
+
+10. Inclusión de los tests originales
+El ZIP incluye ahora los ocho archivos originales de tests y el archivo
+con los 14 casos nuevos. También incluye los seis JSON de ejemplo que usa
+test_json_examples.py. En las copias entregadas se ha añadido el comentario
+de autoría; las expectativas de los tests originales no se han cambiado.
+Las descripciones anteriores del ZIP con seis archivos corresponden a su
+primera versión. Esta nueva versión tiene 20 archivos.
+
+11. Guía de estudio rehecha desde cero
+El HTML contiene ahora 14 apartados: objetivos, Python básico, gramáticas,
+archivos, FIRST, FOLLOW, tabla LL(1), pila y árbol, PLY, contadores de E5,
+JSON, errores y duplicados, teoría LR(1) de romanos y tests/entrega.
+Incluye recorridos con avance y retroceso, ejemplos que pueden cambiarse,
+32 preguntas tipo test y 8 ejercicios abiertos con solución tras un intento.
+Los diez casos del quiz anterior se conservan en el nivel Control.
+Se ha verificado en Chrome la navegación, corrección, filtros, guardado
+de sección/pasos/respuestas y el diseño a 390 píxeles. Los ejemplos de
+FIRST/FOLLOW, tabla, análisis, contadores y JSON se han contrastado con
+las funciones reales de la práctica. El HTML funciona sin servidor.
+
+12. Refuerzo personalizado tras el test pegado por el usuario
+La guía principal se ha reducido a siete dudas concretas, a partir de sus
+respuestas y de la confusión entre un paso de la pila y el desarrollo entero.
+Se distingue C como no terminal que puede desaparecer de c como terminal
+que debe reconocerse. La guía extensa se conserva en guia_completa_P3.html.
+Hay 28 preguntas nuevas de siete tipos, cuatro ejercicios abiertos y un
+botón que reformula el enunciado sin mostrar la solución. Cada distractor
+tiene una explicación propia. Las letras correctas se reparten siete por
+opción. Elegir la única opción más larga acertaría 2 de 21 casos con máximo
+único; elegir la única más corta, 1 de 18 casos con mínimo único. Estas
+comprobaciones detectan pistas formales, no sustituyen la revisión de las
+respuestas y de la plausibilidad de los errores propuestos.
+Se han verificado ejemplos nuevos de FOLLOW, contadores y JSON con las
+funciones reales, además del recorrido de la interfaz, las correcciones,
+los filtros, el guardado con una clave nueva y la vista de 390 píxeles.
+La skill estudiar-interactivo se ha actualizado y validado para incorporar
+distractores plausibles, evitar pistas de longitud y preparar repasos breves
+a partir de respuestas sin inventar qué opción eligió el usuario.
+
+13. Segundo HTML de refuerzo a partir del nuevo test
+Archivo independiente: refuerzo_2_P3.html. Fallos observados: preguntas
+5, 8, 12, 15 y 25; pregunta 26 sin comprobar. La respuesta abierta sobre
+los dos ítems también se indicó expresamente como no comprendida.
+Se ha corregido una errata propia de la pregunta 14 del HTML anterior:
+sus reglas producen d, no b. Su id, respuestas y clave de progreso no
+cambian; se excluye esa pregunta del diagnóstico de este refuerzo.
+La nueva clase tiene cuatro bloques prioritarios y un chequeo opcional
+de JSON, porque su respuesta escrita no identifica claramente los tres
+casos aunque los tests de JSON estén correctos. Incluye la comparación
+interactiva de [L -> ·, $] y [L -> ·, I], con símbolo siguiente I o $.
+El nuevo banco tiene 16 preguntas principales y dos opcionales de JSON,
+más cuatro respuestas abiertas. Usa otra clave de progreso. Se han
+comprobado las rutas de I/IV/IX con un cálculo LR(1) canónico independiente
+en /tmp; los ejemplos FIRST/FOLLOW/tabla/JSON, con la implementación de
+la práctica; y la interacción, corrección, persistencia y vista móvil
+con Chrome. El ZIP de entrega no cambia.

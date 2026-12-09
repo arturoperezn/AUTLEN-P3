@@ -1,3 +1,4 @@
+# Integrantes: Bea Gallo y Arturo Perez Noves. Grupo 1322, pareja 15.
 """Ejercicio 5: contadores como atributos sintetizados."""
 import sys
 from .g1_lexer import tokens, new_lexer
@@ -6,22 +7,19 @@ from .parser_support import Parser, syntax_error
 
 def p_language(p):
     'Language : A B C'
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_language")
+    p[0] = (p[1] == p[2]) and (p[3] >= p[1] + 1)
 
 
 def p_a(p):
     """A : a A
          | empty"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_a")
+    p[0] = 1 + p[2] if len(p) == 3 else 0
 
 
 def p_b(p):
     """B : b B
          | empty"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_b")
+    p[0] = 1 + p[2] if len(p) == 3 else 0
 
 
 def p_c(p):

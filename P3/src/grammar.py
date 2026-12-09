@@ -1,7 +1,7 @@
+# Integrantes: Bea Gallo y Arturo Perez Noves. Grupo 1322, pareja 15.
 from __future__ import annotations
 
-from collections import deque
-from typing import AbstractSet, Collection, MutableSet, Optional, Dict, List, Optional
+from typing import AbstractSet, Collection, Optional, Dict, List
 
 class RepeatedCellError(Exception):
     """Exception for repeated cells in LL(1) tables."""
@@ -64,6 +64,8 @@ class Grammar:
         self.non_terminals = non_terminals
         self.productions = productions
         self.axiom = axiom
+        self._first = None
+        self._follow = None
 
     def __repr__(self) -> str:
         return (
@@ -86,8 +88,35 @@ class Grammar:
             First set of str.
         """
 
-        # TODO: Complete this method for exercise 2.
-        raise NotImplementedError("Exercise 2")
+        if any(s not in self.terminals | self.non_terminals for s in sentence):
+            raise ValueError("La cadena contiene símbolos ajenos a la gramática")
+        self._compute_first_sets()
+        return self._first_of(sentence)
+
+    def _first_of(self, sentence):
+        """FIRST de una cadena a partir de los conjuntos actuales."""
+        result = set()
+        for symbol in sentence:
+            first = {symbol} if symbol in self.terminals else self._first[symbol]
+            result.update(first - {""})
+            if "" not in first:
+                break
+        else:
+            result.add("")
+        return result
+
+    def _compute_first_sets(self):
+        if self._first is not None:
+            return
+        self._first = {nt: set() for nt in self.non_terminals}
+        changed = True
+        while changed:
+            changed = False
+            for nt, alternatives in self.productions.items():
+                for rhs in alternatives:
+                    before = len(self._first[nt])
+                    self._first[nt].update(self._first_of(rhs))
+                    changed |= len(self._first[nt]) != before
 
 
     def compute_follow(self, symbol: str) -> AbstractSet[str]:
@@ -101,8 +130,31 @@ class Grammar:
             Follow set of symbol.
         """
 
-        # TODO: Complete this method for exercise 3.
-        raise NotImplementedError("Exercise 3")
+        if symbol not in self.non_terminals:
+            raise ValueError("Se esperaba un no terminal")
+        self._compute_follow_sets()
+        return set(self._follow[symbol])
+
+    def _compute_follow_sets(self):
+        if self._follow is not None:
+            return
+        self._compute_first_sets()
+        self._follow = {nt: set() for nt in self.non_terminals}
+        self._follow[self.axiom].add("$")
+        changed = True
+        while changed:
+            changed = False
+            for nt, alternatives in self.productions.items():
+                for rhs in alternatives:
+                    for i, symbol in enumerate(rhs):
+                        if symbol not in self.non_terminals:
+                            continue
+                        first = self._first_of(rhs[i + 1:])
+                        before = len(self._follow[symbol])
+                        self._follow[symbol].update(first - {""})
+                        if "" in first:
+                            self._follow[symbol].update(self._follow[nt])
+                        changed |= len(self._follow[symbol]) != before
 
 
     def get_ll1_table(self) -> Optional[LL1Table]:
@@ -113,8 +165,20 @@ class Grammar:
             LL(1) table for the grammar, or None if the grammar is not LL(1).
         """
 
-        # TODO: Complete this method for exercise 4.
-        raise NotImplementedError("Exercise 4")
+        self._compute_follow_sets()
+        table = LL1Table(self.non_terminals, self.terminals | {"$"})
+        try:
+            for nt, alternatives in self.productions.items():
+                for rhs in alternatives:
+                    first = self._first_of(rhs)
+                    lookaheads = first - {""}
+                    if "" in first:
+                        lookaheads |= self._follow[nt]
+                    for terminal in lookaheads:
+                        table.add_cell(nt, terminal, rhs)
+        except RepeatedCellError:
+            return None
+        return table
 
 
     def is_ll1(self) -> bool:
@@ -205,8 +269,35 @@ class LL1Table:
             SyntaxError: if the input string is not syntactically correct.
         """
 
-        # TODO: Complete this method for exercise 1.
-        raise NotImplementedError("Exercise 1")
+        if start not in self.non_terminals:
+            raise ValueError("El símbolo inicial debe ser un no terminal")
+        if (not input_string.endswith("$") or input_string.count("$") != 1
+                or any(s not in self.terminals for s in input_string)):
+            raise SyntaxError("Entrada inválida: se requiere un único $ al final")
+
+        root = ParseTree(start)
+        stack = [("$", None), (start, root)]
+        position = 0
+        while stack:
+            symbol, node = stack.pop()
+            if position >= len(input_string):
+                raise SyntaxError("Fin de entrada inesperado")
+            lookahead = input_string[position]
+            if symbol in self.non_terminals:
+                rhs = self.cells[symbol][lookahead]
+                if rhs is None:
+                    raise SyntaxError(f"Sin producción para ({symbol}, {lookahead})")
+                children = [ParseTree(s) for s in rhs] if rhs else [ParseTree("")]
+                node.add_children(children)
+                if rhs:
+                    stack.extend((child.root, child) for child in reversed(children))
+            elif symbol == lookahead:
+                position += 1
+            else:
+                raise SyntaxError(f"Se esperaba {symbol}, encontrado {lookahead}")
+        if position != len(input_string):
+            raise SyntaxError("Queda entrada sin consumir")
+        return root
     
     
 class ParseTree():

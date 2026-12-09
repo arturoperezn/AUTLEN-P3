@@ -1,3 +1,4 @@
+# Integrantes: Bea Gallo y Arturo Perez Noves. Grupo 1322, pareja 15.
 """Ejercicio 6: JSON simplificado, construido mediante atributos sintetizados."""
 import sys
 from .json_lexer import tokens, literals, new_lexer
@@ -12,62 +13,65 @@ def p_value_string(p):
 
 def p_value_number(p):
     'value : NUMBER'
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_value_number")
+    p[0] = p[1]
 
 
 def p_value_boolean(p):
     """value : TRUE
              | FALSE"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_value_boolean")
+    p[0] = p[1] == "true"
 
 
 def p_value_null(p):
     'value : NULL'
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_value_null")
+    p[0] = None
 
 
 def p_value_container(p):
     """value : object
              | array"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_value_container")
+    p[0] = p[1]
 
 
 def p_object(p):
     """object : '{' '}'
               | '{' members '}'"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_object")
+    p[0] = {} if len(p) == 3 else p[2]
 
 
 def p_members(p):
     """members : pair
                | members ',' pair"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_members")
+    if len(p) == 2:
+        key, value = p[1]
+        p[0] = {key: value}
+    else:
+        key, value = p[3]
+        if key in p[1]:
+            raise ValueError(f"Clave duplicada: {key!r}")
+        p[1][key] = value
+        p[0] = p[1]
 
 
 def p_pair(p):
     "pair : STRING ':' value"
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_pair")
+    p[0] = (p[1], p[3])
 
 
 def p_array(p):
     """array : '[' ']'
              | '[' elements ']'"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_array")
+    p[0] = [] if len(p) == 3 else p[2]
 
 
 def p_elements(p):
     """elements : value
                 | elements ',' value"""
-    # TODO: completar las acciones semánticas.
-    raise NotImplementedError("Completar p_elements")
+    if len(p) == 2:
+        p[0] = [p[1]]
+    else:
+        p[1].append(p[3])
+        p[0] = p[1]
 
 
 def p_error(token):
